@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-primary border-b border-primary-dark">
+<nav x-data="{ open: false }" class="bg-primary bg-gradient-to-r from-primary to-indigo-500 border-b border-primary-dark shadow-lg fixed top-0 left-0 right-0 z-50 w-full">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -31,7 +31,7 @@
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-4 py-2 border border-transparent text-base leading-4 font-bold rounded-full text-primary bg-white hover:bg-blue-50 focus:outline-none transition ease-in-out duration-150 shadow-sm">
+                        <button class="inline-flex items-center px-4 py-2 border border-white/20 text-base leading-4 font-bold rounded-full text-primary bg-white/95 hover:bg-yellow-50 focus:outline-none transition ease-in-out duration-150 shadow-md">
                             <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random" class="w-10 h-10 rounded-full mr-2" alt="Avatar">
                             <div>{{ Auth::user()->name }}</div>
 

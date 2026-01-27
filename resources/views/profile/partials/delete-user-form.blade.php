@@ -2,11 +2,11 @@
     <x-danger-button
         x-data=""
         x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-        class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all active:scale-95"
+        class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95"
     >{{ __('Hapus Akun Saya') }}</x-danger-button>
 
     <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-8">
+        <form method="post" action="{{ route('profile.destroy') }}" class="p-8 space-y-4">
             @csrf
             @method('delete')
 
@@ -25,7 +25,7 @@
                     id="password"
                     name="password"
                     type="password"
-                    class="mt-1 block w-3/4 rounded-xl border-gray-200 focus:border-red-500 focus:ring-red-500"
+                    class="mt-1 block w-full rounded-2xl border-gray-200 focus:border-red-500 focus:ring-red-500"
                     placeholder="{{ __('Masukkan Password Kamu') }}"
                 />
 

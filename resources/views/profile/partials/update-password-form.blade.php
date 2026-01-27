@@ -3,26 +3,28 @@
         @csrf
         @method('put')
 
-        <div>
-            <x-input-label for="update_password_current_password" :value="__('Password Saat Ini')" class="text-ui-dark font-bold" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-primary focus:ring-primary" autocomplete="current-password" />
-            <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <x-input-label for="update_password_current_password" :value="__('Password Saat Ini')" class="text-ui-dark font-bold uppercase text-xs tracking-wider" />
+                <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full rounded-2xl border-gray-200 bg-white focus:border-primary focus:ring-primary" autocomplete="current-password" />
+                <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
+            </div>
+ 
+            <div>
+                <x-input-label for="update_password_password" :value="__('Password Baru')" class="text-ui-dark font-bold uppercase text-xs tracking-wider" />
+                <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full rounded-2xl border-gray-200 bg-white focus:border-primary focus:ring-primary" autocomplete="new-password" />
+                <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
+            </div>
         </div>
-
+ 
         <div>
-            <x-input-label for="update_password_password" :value="__('Password Baru')" class="text-ui-dark font-bold" />
-            <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-primary focus:ring-primary" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
-        </div>
-
-        <div>
-            <x-input-label for="update_password_password_confirmation" :value="__('Konfirmasi Password')" class="text-ui-dark font-bold" />
-            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-primary focus:ring-primary" autocomplete="new-password" />
+            <x-input-label for="update_password_password_confirmation" :value="__('Konfirmasi Password')" class="text-ui-dark font-bold uppercase text-xs tracking-wider" />
+            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full rounded-2xl border-gray-200 bg-white focus:border-primary focus:ring-primary" autocomplete="new-password" />
             <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-2" />
         </div>
 
         <div class="flex items-center gap-4 pt-4">
-            <x-primary-button class="bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all active:scale-95">{{ __('Ganti Password') }}</x-primary-button>
+            <x-primary-button class="bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95">{{ __('Ganti Password') }}</x-primary-button>
 
             @if (session('status') === 'password-updated')
                 <p

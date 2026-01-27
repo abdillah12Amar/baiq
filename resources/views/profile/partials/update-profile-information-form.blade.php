@@ -7,38 +7,40 @@
         @csrf
         @method('patch')
 
-        <div>
-            <x-input-label for="name" :value="__('Nama Lengkap')" class="text-ui-dark font-bold" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-primary focus:ring-primary" :value="old('name', $user->name)" required autofocus autocomplete="name" />
-            <x-input-error class="mt-2" :messages="$errors->get('name')" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <x-input-label for="name" :value="__('Nama Lengkap')" class="text-ui-dark font-bold uppercase text-xs tracking-wider" />
+                <x-text-input id="name" name="name" type="text" class="mt-1 block w-full rounded-2xl border-gray-200 bg-white focus:border-primary focus:ring-primary" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+                <x-input-error class="mt-2" :messages="$errors->get('name')" />
+            </div>
+ 
+            <div>
+                <x-input-label for="email" :value="__('Email')" class="text-ui-dark font-bold uppercase text-xs tracking-wider" />
+                <x-text-input id="email" name="email" type="email" class="mt-1 block w-full rounded-2xl border-gray-200 bg-white focus:border-primary focus:ring-primary" :value="old('email', $user->email)" required autocomplete="username" />
+                <x-input-error class="mt-2" :messages="$errors->get('email')" />
+            </div>
         </div>
-
-        <div>
-            <x-input-label for="email" :value="__('Email')" class="text-ui-dark font-bold" />
-            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full rounded-xl border-gray-200 focus:border-primary focus:ring-primary" :value="old('email', $user->email)" required autocomplete="username" />
-            <x-input-error class="mt-2" :messages="$errors->get('email')" />
-
-            @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-                <div class="mt-2 p-4 bg-yellow-50 rounded-xl border border-yellow-100">
-                    <p class="text-sm text-yellow-800">
-                        {{ __('Email kamu belum diverifikasi.') }}
-
-                        <button form="send-verification" class="underline text-sm text-yellow-600 hover:text-yellow-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
-                            {{ __('Klik di sini untuk kirim ulang email verifikasi.') }}
-                        </button>
+ 
+        @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
+            <div class="mt-2 p-4 bg-yellow-50 rounded-2xl border border-yellow-100">
+                <p class="text-sm text-yellow-800">
+                    {{ __('Email kamu belum diverifikasi.') }}
+ 
+                    <button form="send-verification" class="underline text-sm text-yellow-600 hover:text-yellow-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                        {{ __('Klik di sini untuk kirim ulang email verifikasi.') }}
+                    </button>
+                </p>
+ 
+                @if (session('status') === 'verification-link-sent')
+                    <p class="mt-2 font-bold text-sm text-green-600">
+                        {{ __('Link verifikasi baru sudah dikirim ke email kamu.') }}
                     </p>
-
-                    @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-bold text-sm text-green-600">
-                            {{ __('Link verifikasi baru sudah dikirim ke email kamu.') }}
-                        </p>
-                    @endif
-                </div>
-            @endif
-        </div>
+                @endif
+            </div>
+        @endif
 
         <div class="flex items-center gap-4 pt-4">
-            <x-primary-button class="bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all active:scale-95">{{ __('Simpan Perubahan') }}</x-primary-button>
+            <x-primary-button class="bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95">{{ __('Simpan Perubahan') }}</x-primary-button>
 
             @if (session('status') === 'profile-updated')
                 <p

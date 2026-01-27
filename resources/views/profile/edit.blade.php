@@ -32,11 +32,11 @@
                      <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/20 to-transparent"></div>
                 </div>
 
-                <div class="px-6 pb-8">
-                    <div class="flex flex-col md:flex-row gap-6 relative">
+                <div class="px-6 pt-6 pb-8">
+                    <div class="flex flex-col md:flex-row items-center md:items-center gap-6 md:gap-10 relative">
                         <!-- Avatar Section (Left) -->
                         <div class="relative -mt-16 flex-shrink-0 flex justify-center md:justify-start z-10">
-                            <div class="w-36 h-36 rounded-full bg-white p-1.5 shadow-2xl ring-4 ring-white/50">
+                            <div class="w-36 h-36 rounded-full bg-white p-1.5 shadow-2xl ring-4 ring-white/70">
                                 <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=random&size=256&bold=true" alt="{{ $user->name }}" class="w-full h-full rounded-full object-cover border-2 border-white bg-gray-50">
                             </div>
                             <div class="absolute bottom-2 bg-yellow-400 text-yellow-900 text-sm font-black px-4 py-1.5 rounded-full shadow-lg border-2 border-white transform hover:scale-105 transition-transform cursor-help" title="Level Anda saat ini">
@@ -45,11 +45,11 @@
                         </div>
 
                         <!-- User Info (Right - Top) -->
-                        <div class="flex-1 pt-2 md:pt-4 text-center md:text-left min-w-0">
-                            <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                        <div class="flex-1 pt-4 md:pt-6 text-center md:text-left min-w-0">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-10">
                                 <div class="min-w-0 flex-1">
-                                    <h1 class="text-3xl font-black text-gray-900 truncate tracking-tight mb-1">{{ $user->name }}</h1>
-                                    <p class="text-gray-500 font-medium text-base truncate flex items-center justify-center md:justify-start gap-2">
+                                    <h1 class="text-3xl font-black text-gray-900 break-words tracking-tight mb-1">{{ $user->name }}</h1>
+                                    <p class="text-gray-500 font-medium text-base break-all flex items-center justify-center md:justify-start gap-2">
                                         <span>📧</span> {{ $user->email }}
                                     </p>
                                 </div>
@@ -78,8 +78,8 @@
                     </div>
 
                     <!-- Progress Section (Full Width - Bottom) -->
-                    <div class="mt-8 bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden group hover:border-indigo-100 transition-colors">
-                        <div class="absolute top-0 right-0 w-40 h-40 bg-indigo-50 rounded-full -mr-20 -mt-20 opacity-50 group-hover:scale-110 transition-transform duration-700 ease-out"></div>
+                    <div class="mt-8 bg-gradient-to-r from-indigo-50 via-sky-50 to-emerald-50 rounded-2xl p-6 border border-indigo-100 relative overflow-hidden group hover:border-indigo-200 transition-colors">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-indigo-100 rounded-full -mr-20 -mt-20 opacity-40 group-hover:scale-110 transition-transform duration-700 ease-out"></div>
                         
                         <div class="relative z-10">
                             <div class="flex flex-col sm:flex-row justify-between items-end mb-4 gap-2">

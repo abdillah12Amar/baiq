@@ -147,7 +147,7 @@
             </div>
         </div>
 
-        <div class="min-h-screen relative z-10">
+        <div class="min-h-screen relative z-10 pt-16">
             @include('layouts.navigation')
 
             <!-- Page Heading -->
