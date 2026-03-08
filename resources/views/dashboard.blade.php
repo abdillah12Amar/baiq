@@ -35,7 +35,16 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
-                            <h3 class="text-xl font-bold text-primary group-hover:underline decoration-wavy decoration-accent-yellow">Level Kamu: 1 (Pemula)</h3>
+                            @php
+                                $xp = Auth::user()->xp;
+                                $level = floor($xp / 1000) + 1;
+                                $rank = 'Pemula';
+                                if ($xp >= 10000) { $rank = 'Legenda'; }
+                                elseif ($xp >= 5000) { $rank = 'Master'; }
+                                elseif ($xp >= 2500) { $rank = 'Ahli'; }
+                                elseif ($xp >= 1000) { $rank = 'Petualang'; }
+                            @endphp
+                            <h3 class="text-xl font-bold text-primary group-hover:underline decoration-wavy decoration-accent-yellow">Level Kamu: {{ $level }} ({{ $rank }})</h3>
                             <button @click.stop="showLevelModal = true" class="bg-blue-100 text-blue-600 text-xs font-bold px-2 py-1 rounded-full border border-blue-200 shadow-sm flex items-center gap-1 hover:bg-blue-200 transition-colors z-10 relative">
                                 ℹ️ Info Rank
                             </button>
@@ -49,8 +58,7 @@
                     </div>
                 </div>
                 @php
-                    $xp = Auth::user()->xp;
-                    $level = floor($xp / 1000) + 1;
+                    // Menggunakan nilai $xp dan $level yang dihitung di atas
                     $currentXp = $xp % 1000;
                     $percentage = ($currentXp / 1000) * 100;
                 @endphp
@@ -67,22 +75,22 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
                     <span class="text-4xl mb-2">🔥</span>
-                    <span class="text-2xl font-bold text-ui-dark">3</span>
+                    <span class="text-2xl font-bold text-ui-dark">{{ isset($streak) ? $streak : 0 }}</span>
                     <span class="text-xs text-ui-muted">Hari Beruntun</span>
                 </div>
                 <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
                     <span class="text-4xl mb-2">🏆</span>
-                    <span class="text-2xl font-bold text-ui-dark">1</span>
+                    <span class="text-2xl font-bold text-ui-dark">{{ isset($badges) ? $badges : 0 }}</span>
                     <span class="text-xs text-ui-muted">Badge Diraih</span>
                 </div>
                 <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
                     <span class="text-4xl mb-2">📚</span>
-                    <span class="text-2xl font-bold text-ui-dark">2</span>
+                    <span class="text-2xl font-bold text-ui-dark">{{ isset($topicCompleted) ? $topicCompleted : 0 }}</span>
                     <span class="text-xs text-ui-muted">Topik Selesai</span>
                 </div>
                 <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
                     <span class="text-4xl mb-2">⭐</span>
-                    <span class="text-2xl font-bold text-ui-dark">{{ Auth::user()->xp }}</span>
+                    <span class="text-2xl font-bold text-ui-dark">{{ isset($xp) ? $xp : Auth::user()->xp }}</span>
                     <span class="text-xs text-ui-muted">Total XP</span>
                 </div>
             </div>

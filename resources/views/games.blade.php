@@ -16,7 +16,7 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <!-- Game 1 -->
                 <a href="{{ route('games.puzzle') }}" class="block bg-white rounded-[2rem] shadow-xl overflow-hidden hover:scale-105 transition-transform duration-300 border-4 border-accent-red/20 group cursor-pointer relative">
                     <div class="h-48 bg-accent-red/10 flex items-center justify-center relative overflow-hidden">
@@ -61,8 +61,21 @@
                         </span>
                     </div>
                 </a>
+                <!-- Game 4 -->
+                <a href="{{ route('games.snl') }}" class="block bg-white rounded-[2rem] shadow-xl overflow-hidden hover:scale-105 transition-transform duration-300 border-4 border-accent-blue/20 group cursor-pointer relative">
+                    <div class="h-48 bg-blue-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-blue-100/40 group-hover:bg-blue-100/60 transition-colors"></div>
+                        <span class="text-8xl transform group-hover:scale-110 group-hover:-rotate-6 transition-all duration-300">🐍</span>
+                    </div>
+                    <div class="p-6 text-center relative z-10 bg-white">
+                        <h3 class="text-2xl font-bold text-ui-dark mb-2 group-hover:text-blue-600 transition-colors">Ular Tangga</h3>
+                        <p class="text-ui-muted mb-6">Lempar dadu, hindari ular, dan naik tangga!</p>
+                        <span class="w-full inline-flex items-center justify-center py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all active:scale-95">
+                            Main Sekarang
+                        </span>
+                    </div>
+                </a>
             </div>
-
         </div>
     </div>
 </x-app-layout>

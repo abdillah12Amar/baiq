@@ -87,13 +87,29 @@
                     if (!this.selectedArticle.read) {
                         this.selectedArticle.read = true;
                         this.xpEarned = this.selectedArticle.xp;
-                        this.showXpAnimation = true;
-                        
-                        // Reset animation after 3 seconds
-                        setTimeout(() => {
-                            this.showXpAnimation = false;
-                            this.showModal = false;
-                        }, 2500);
+                        fetch('{{ route('games.complete') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name=\"csrf-token\"]').getAttribute('content')
+                            },
+                            body: JSON.stringify({
+                                xp: this.xpEarned,
+                                game: 'Parent Tips: ' + this.selectedArticle.title
+                            })
+                        }).then(res => {
+                            if (!res.ok) throw new Error('Network response was not ok');
+                            return res.json();
+                        }).then(data => {
+                            this.showXpAnimation = true;
+                            setTimeout(() => {
+                                this.showXpAnimation = false;
+                                this.showModal = false;
+                            }, 2500);
+                        }).catch(err => {
+                            console.error('XP Error:', err);
+                            alert('Gagal menyimpan XP. Silakan coba lagi.');
+                        });
                     } else {
                         this.showModal = false;
                     }
@@ -157,6 +173,51 @@
                         </div>
                     </div>
                 </template>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+            <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
+                <div class="p-8 border-b border-gray-100">
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-ui-dark">Quick Win Kemendukbangga (Kemendikbud & BKKBN)</h3>
+                    <p class="mt-2 text-gray-600 text-base md:text-lg">Inisiatif strategis untuk mempercepat pembangunan keluarga berkualitas melalui program yang terukur, berdampak cepat, dan tepat sasaran.</p>
+                </div>
+                <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="text-sm font-bold text-blue-700 bg-blue-50 inline-block px-3 py-1 rounded-lg mb-4">5 Program Unggulan</div>
+                        <ol class="space-y-4 list-decimal pl-6">
+                            <li>
+                                <span class="font-bold">GENTING (Gerakan Orang Tua Asuh Cegah Stunting):</span>
+                                <span> Percepatan pencegahan stunting dengan melibatkan peran masyarakat sebagai orang tua asuh bagi anak berisiko.</span>
+                            </li>
+                            <li>
+                                <span class="font-bold">TAMASYA (Taman Asuh Sayang Anak):</span>
+                                <span> Penyediaan layanan daycare dan pengasuhan berkualitas untuk memastikan anak usia dini tumbuh dengan kasih sayang.</span>
+                            </li>
+                            <li>
+                                <span class="font-bold">GATI (Gerakan Ayah Teladan Indonesia):</span>
+                                <span> Mendorong partisipasi aktif dan peran krusial ayah dalam pengasuhan serta dinamika keluarga.</span>
+                            </li>
+                            <li>
+                                <span class="font-bold">SIDAYA (Lansia Berdaya):</span>
+                                <span> Pemberdayaan lansia melalui sekolah lansia, pelatihan kewirausahaan, dan penyediaan fasilitas khusus.</span>
+                            </li>
+                            <li>
+                                <span class="font-bold">Super Apps Keluarga:</span>
+                                <span> Platform digital berbasis AI yang menyatukan data PUSDATIN, layanan konseling, edukasi parenting, info KB, dan penanganan stunting dalam satu akses.</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-emerald-700 bg-emerald-50 inline-block px-3 py-1 rounded-lg mb-4">Tujuan & Manfaat Utama</div>
+                        <ul class="space-y-3 list-disc pl-6 text-gray-700">
+                            <li><span class="font-bold">Percepatan Kualitas:</span> Mewujudkan keluarga berencana yang sehat, tidak miskin, dan bebas stunting secara efisien.</li>
+                            <li><span class="font-bold">Dampak Nyata:</span> Memberikan solusi konkret bagi masyarakat dalam waktu singkat.</li>
+                            <li><span class="font-bold">Sinergi Strategis:</span> Kolaborasi antara pemerintah, sektor swasta, dan masyarakat demi Indonesia Maju.</li>
+                            <li><span class="font-bold">Proteksi & Pemberdayaan:</span> Fokus pada pencegahan stunting sekaligus meningkatkan kualitas hidup pemuda hingga lansia.</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
 

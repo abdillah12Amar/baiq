@@ -5,17 +5,50 @@ use App\Http\Controllers\GameController;
 use App\Models\GameHistory;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/dashboard', function () {
-    $histories = GameHistory::where('user_id', Auth::id())
-                            ->latest()
-                            ->take(5)
-                            ->get();
-    return view('dashboard', compact('histories'));
+    $userId = Auth::id();
+    $histories = GameHistory::where('user_id', $userId)
+        ->latest()
+        ->take(5)
+        ->get();
+
+    $xp = optional(Auth::user())->xp ?? 0;
+
+    $topicCompleted = GameHistory::where('user_id', $userId)
+        ->distinct('game_type')
+        ->count('game_type');
+
+    $days = GameHistory::where('user_id', $userId)
+        ->orderByDesc('created_at')
+        ->get(['created_at'])
+        ->map(fn($h) => Carbon::parse($h->created_at)->startOfDay()->toDateString())
+        ->unique()
+        ->values();
+
+    $streak = 0;
+    if ($days->isNotEmpty()) {
+        $streak = 1;
+        for ($i = 1; $i < $days->count(); $i++) {
+            $prev = Carbon::parse($days[$i - 1]);
+            $curr = Carbon::parse($days[$i]);
+            if ($prev->diffInDays($curr) === 1) {
+                $streak++;
+            } else {
+                break;
+            }
+        }
+    }
+
+    $badgeThresholds = [100, 500, 1000, 2500, 5000, 10000];
+    $badges = collect($badgeThresholds)->filter(fn ($t) => $xp >= $t)->count();
+
+    return view('dashboard', compact('histories', 'streak', 'badges', 'topicCompleted', 'xp'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/games', function () {
@@ -49,6 +82,10 @@ Route::get('/games/puzzle', function () {
 Route::get('/games/match', function () {
     return view('games.match');
 })->middleware(['auth', 'verified'])->name('games.match');
+
+Route::get('/games/ular-tangga', function () {
+    return view('games.snl');
+})->middleware(['auth', 'verified'])->name('games.snl');
 
 Route::middleware('auth')->group(function () {
     Route::post('/games/complete', [GameController::class, 'complete'])->name('games.complete');

@@ -42,6 +42,28 @@
                     {q: 'Jika kamu menjadi saksi bullying, peran \"bystander\" yang baik adalah...', a: ['Mendukung pelaku agar tidak jadi sasaran berikutnya.', 'Mengabadikan foto dan menyebarkannya.', 'Melaporkan kejadian tersebut kepada pihak berwenang (guru/staf).', 'Berlari menjauh dan tidak peduli.'], k: 2},
                     {q: 'Self-harm bukan solusi karena...', a: ['Hanya akan membuang-buang waktu.', 'Membuat orang lain jadi benci pada kita.', 'Hanya boleh dilakukan orang dewasa.', 'Tidak menyelesaikan masalah utama dan justru membahayakan nyawa.'], k: 3}
                 ],
+                shuffle(arr) {
+                    for (let i = arr.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [arr[i], arr[j]] = [arr[j], arr[i]];
+                    }
+                    return arr;
+                },
+                randomize() {
+                    // acak urutan opsi per soal
+                    this.questions = this.questions.map(q => {
+                        const opts = q.a.map((text, i) => ({ text, correct: i === q.k }));
+                        this.shuffle(opts);
+                        return {
+                            q: q.q,
+                            a: opts.map(o => o.text),
+                            k: opts.findIndex(o => o.correct)
+                        };
+                    });
+                    // acak urutan soal
+                    this.shuffle(this.questions);
+                },
+                init() { this.randomize() },
                 choose(i) { this.selected = i },
                 saveXp(amount) {
                     return fetch('{{ route('games.complete') }}', {
@@ -105,7 +127,7 @@
             }
         }
     </script>
-    <div class="py-12" x-data="quizData()">
+    <div class="py-12" x-data="quizData()" x-init="init()">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="bg-white rounded-[2rem] shadow-xl p-8 border-4 border-accent-purple/20">
                 <div class="flex items-center justify-between mb-6">
@@ -133,17 +155,32 @@
                         </div>
                 </div>
 
-                <div x-show="finished" class="text-center space-y-6">
+                <div x-show="finished" class="space-y-6">
+                    <div class="text-center">
                         <div class="w-24 h-24 mx-auto rounded-full bg-accent-green/10 flex items-center justify-center">
                             <span class="text-4xl">🏆</span>
                         </div>
-                        <h3 class="text-3xl font-extrabold text-ui-dark">Skor Kamu</h3>
-                        <div class="text-5xl font-black text-primary" x-text="score + ' / ' + questions.length"></div>
-                        <p class="text-ui-muted">Bagus! Teruskan semangat belajarmu.</p>
-                        <div class="flex justify-center gap-4">
-                            <button @click="restart" class="px-8 py-3 rounded-xl bg-accent-yellow text-ui-dark font-bold hover:bg-yellow-300 shadow-lg">Ulangi Kuis</button>
-                            <a href="{{ route('games.index') }}" class="px-8 py-3 rounded-xl bg-primary text-white font-bold hover:bg-primary-dark shadow-lg">Menu Utama</a>
+                        <h3 class="text-3xl font-extrabold text-ui-dark mt-3">Rekap Kuis</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl border border-gray-100 p-6 bg-green-50 text-center">
+                            <div class="text-sm font-bold text-green-700 mb-1">Benar</div>
+                            <div class="text-3xl font-black text-green-600" x-text="score"></div>
                         </div>
+                        <div class="rounded-2xl border border-gray-100 p-6 bg-rose-50 text-center">
+                            <div class="text-sm font-bold text-rose-700 mb-1">Salah</div>
+                            <div class="text-3xl font-black text-rose-600" x-text="(questions.length - score)"></div>
+                        </div>
+                        <div class="rounded-2xl border border-gray-100 p-6 bg-indigo-50 text-center">
+                            <div class="text-sm font-bold text-indigo-700 mb-1">Nilai</div>
+                            <div class="text-3xl font-black text-indigo-600" x-text="Math.round((score/questions.length)*100) + ' / 100'"></div>
+                        </div>
+                    </div>
+                    <p class="text-center text-ui-muted">Bagus! Teruskan semangat belajarmu.</p>
+                    <div class="flex justify-center gap-4">
+                        <button @click="restart" class="px-8 py-3 rounded-xl bg-accent-yellow text-ui-dark font-bold hover:bg-yellow-300 shadow-lg">Ulangi Kuis</button>
+                        <a href="{{ route('games.index') }}" class="px-8 py-3 rounded-xl bg-primary text-white font-bold hover:bg-primary-dark shadow-lg">Menu Utama</a>
+                    </div>
                 </div>
                 </div>
         </div>

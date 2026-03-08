@@ -173,7 +173,7 @@
                     if (isNaN(percentX)) percentX = 0;
                     if (isNaN(percentY)) percentY = 0;
 
-                    return `background-image: url('${lvl.img}'); background-size: ${size * 100}%; background-position: ${percentX}% ${percentY}%;`;
+                    return `background-image: url('${lvl.img}'); background-size: ${size * 100}% ${size * 100}%; background-position: ${percentX}% ${percentY}%;`;
                 },
                 
                 nextLevel() {
@@ -225,7 +225,7 @@
                             <div class="relative w-full h-full cursor-pointer transition-all duration-200"
                                  :class="selectedPiece && selectedPiece.id === piece.id ? 'ring-4 ring-red-500 z-10 scale-95' : 'hover:opacity-90'"
                                  @click="select(piece)">
-                                <div class="w-full h-full bg-gray-400 bg-cover bg-no-repeat rounded-md shadow-sm border border-white/20 flex items-center justify-center text-xs text-white/50"
+                                <div class="w-full h-full bg-gray-400 bg-no-repeat rounded-md shadow-sm border border-white/20 flex items-center justify-center text-xs text-white/50"
                                      :style="getBackgroundStyle(piece)">
                                      <!-- Fallback text/icon if image fails -->
                                      <span class="sr-only" x-text="piece.id"></span>
