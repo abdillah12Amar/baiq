@@ -20,11 +20,56 @@
                 rolling: false,
                 message: '',
                 boardNote: '',
+                boardEmoji: '',
+                boardTile: 1,
                 finished: false,
                 sessionXp: 0,
                 // Peta 6x6 (36 kotak)
                 snakes: { 35: 15, 34: 12, 29: 9, 27: 5 },
                 ladders: { 3: 22, 6: 17, 11: 26, 20: 32 },
+                // Ikon per kotak (contoh: kotak 1 menampilkan logo GenRe)
+                tileIcons: {
+                    // Pakai path relatif agar tidak tergantung APP_URL
+                    1: '/images/logo-genre'
+                },
+                // Emoji fallback per kotak (ditampilkan jika tidak ada gambar)
+                tileEmojis: {
+                    2: '👋',   // melambaikan tangan
+                    3: '❤️',  // hati
+                    4: '❓',   // tanda tanya
+                    5: '🧑‍💼', // pria rapi
+                    6: '🤝',   // salaman
+                    7: '😴',   // tidur
+                    8: '👨‍👧', // ayah dan anak
+                    9: '📄',   // dokumen
+                    10: '🫶',  // dua tangan love
+                    11: '👥',  // berkumpul
+                    12: '👨🍎', // ayah beri buah (approx)
+                    13: '🧑‍⚕️', // dokter
+                    14: '⚕️',   // peringatan medis
+                    15: '🧬',   // reproduksi
+                    16: '🧑',   // remaja (approx)
+                    17: '📱',   // memegang hp
+                    18: '📄',   // dokumen
+                    19: '👛',   // dompet kosong (approx)
+                    20: '⛔',   // tanda larangan
+                    21: '📱',   // ikon hp
+                    22: '📄',   // ikon kertas
+                    23: '🩸',   // air/pembalut (approx)
+                    24: '👥',   // PIK remaja (kelompok)
+                    25: '🎓',   // toga wisuda
+                    26: '📄',   // kertas
+                    27: '⏩',   // panah meluncur ke depan
+                    28: '⏪',   // panah ke belakang
+                    29: '👫',   // pasangan bahagia
+                    30: '📄',   // kertas
+                    31: '💰',   // tabungan (approx bag of money)
+                    32: '👨‍👧', // ayah anak
+                    33: '📄',   // kertas
+                    34: '⬇️',   // panah (turun)
+                    35: '👨‍👩‍👧', // foto ayah ibu (keluarga)
+                    36: '🏆'    // piala emas
+                },
                 tileNotes: [
                     null,
                     'START',
@@ -66,6 +111,8 @@
                 ],
                 init() {
                     this.boardNote = this.tileNotes[this.position] || '';
+                    this.boardEmoji = this.tileEmojis[this.position] || '';
+                    this.boardTile = this.position;
                 },
 
                 roll() {
@@ -82,32 +129,44 @@
                         this.dice = finalVal;
                         this.diceFace = finalVal;
                         this.rolling = false;
-                        this.applyMove(finalVal);
+                        this.moveStepByStep(finalVal);
                     }, 1000);
                 },
 
-                applyMove(steps) {
+                moveStepByStep(steps) {
                     const end = this.size * this.size;
-                    let next = this.position + steps;
-                    if (next > end) {
+                    if (this.position + steps > end) {
                         this.message = 'Lemparan melewati tujuan.';
                         return;
                     }
-                    this.position = next;
-                    if (this.ladders[this.position]) {
-                        this.message = 'Naik tangga!';
-                        this.position = this.ladders[this.position];
-                    } else if (this.snakes[this.position]) {
-                        this.message = 'Digigit ular!';
-                        this.position = this.snakes[this.position];
-                    } else {
-                        this.message = '';
-                    }
-                    this.boardNote = this.tileNotes[this.position] || '';
-                    if (this.position === end) {
-                        this.finished = true;
-                        this.saveXp(200);
-                    }
+                    this.message = 'Melangkah ' + steps + ' kotak...';
+                    let remain = steps;
+                    const tick = setInterval(() => {
+                        this.position++;
+                        remain--;
+                        this.boardNote = this.tileNotes[this.position] || '';
+                        this.boardEmoji = this.tileEmojis[this.position] || '';
+                        this.boardTile = this.position;
+                        if (remain <= 0) {
+                            clearInterval(tick);
+                            if (this.ladders[this.position]) {
+                                this.message = 'Naik tangga!';
+                                this.position = this.ladders[this.position];
+                            } else if (this.snakes[this.position]) {
+                                this.message = 'Digigit ular!';
+                                this.position = this.snakes[this.position];
+                            } else {
+                                this.message = '';
+                            }
+                            this.boardNote = this.tileNotes[this.position] || '';
+                            this.boardEmoji = this.tileEmojis[this.position] || '';
+                            this.boardTile = this.position;
+                            if (this.position === end) {
+                                this.finished = true;
+                                this.saveXp(200);
+                            }
+                        }
+                    }, 180);
                 },
 
                 saveXp(amount) {
@@ -183,10 +242,21 @@
                             </div>
                         </div>
                         <template x-for="n in cells()" :key="n">
-                            <div class="relative rounded-lg border flex items-center justify-center shadow-sm" :style="tileStyle(n)">
+                            <div class="relative rounded-lg border flex items-center justify-center shadow-sm overflow-hidden" :style="tileStyle(n)">
                                 <span class="absolute top-1 left-1 text-[10px] md:text-xs text-gray-300 font-bold" x-text="n"></span>
+                                <!-- Ikon per kotak (jika ada) -->
+                                <img x-show="tileIcons[n]" :src="tileIcons[n] + '.png?v=1'" alt="ikon kotak"
+                                     class="absolute inset-0 m-auto w-[85%] h-[85%] object-contain opacity-90 z-0 pointer-events-none"
+                                     onerror="if(!this.dataset.fbk){this.dataset.fbk='jpg';this.src=this.src.replace('.png','\.jpg');}else if(!this.dataset.fbk2){this.dataset.fbk2='jpeg';this.src=this.src.replace('.jpg','\.jpeg');}else{this.style.display='none';}" />
+                                <!-- Emoji fallback jika tidak ada gambar -->
+                                <div x-show="!tileIcons[n] && tileEmojis[n]" class="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
+                                    <span class="text-4xl md:text-6xl select-none" x-text="tileEmojis[n]"></span>
+                                </div>
                                 <template x-if="isPlayerCell(n)">
-                                    <div class="w-6 h-6 md:w-8 md:h-8 rounded-full border-2 border-white shadow-lg" :style="`background: radial-gradient(circle at 30% 30%, #34d399, #059669)`"></div>
+                                    <div class="absolute inset-0 flex items-center justify-center z-[200] pointer-events-none">
+                                        <div class="w-6 h-6 md:w-8 md:h-8 rounded-full border-2 border-white shadow-[0_0_0_3px_rgba(255,255,255,0.6)] drop-shadow-lg"
+                                             :style="`background: radial-gradient(circle at 30% 30%, #34d399, #059669)`"></div>
+                                    </div>
                                 </template>
                                 <template x-if="ladders[n]">
                                     <div class="absolute bottom-1 right-1 text-green-600 text-sm md:text-base drop-shadow">⬆️</div>
@@ -237,10 +307,16 @@
                         </template>
                     </div>
                     <!-- Panel Pesan Kotak -->
-                    <div class="w-full md:w-72 mt-4 md:mt-0">
-                        <div class="rounded-2xl p-4 shadow-lg border border-gray-200 bg-gradient-to-br from-indigo-50 to-purple-50 w-full">
-                            <div class="text-xs font-bold text-gray-500 mb-1">Pesan Kotak</div>
-                            <div class="text-lg md:text-2xl font-extrabold text-gray-800 min-h-[1.5rem] leading-snug" x-text="boardNote"></div>
+                    <div class="w-full md:w-80 mt-4 md:mt-0">
+                        <div class="rounded-2xl p-4 shadow-lg border border-gray-200 bg-white w-full flex items-center gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center justify-center rounded-lg bg-gray-100 text-gray-700 text-sm font-bold px-2.5 py-1.5">#<span x-text="boardTile"></span></span>
+                                <span class="text-4xl md:text-5xl leading-none select-none" x-text="boardEmoji"></span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-xs font-bold text-gray-400 mb-1">Pesan Kotak</div>
+                                <div class="text-lg md:text-2xl font-extrabold text-gray-800 min-h-[1.5rem] leading-snug" x-text="boardNote"></div>
+                            </div>
                         </div>
                     </div>
                 </div>

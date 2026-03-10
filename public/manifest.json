@@ -1,0 +1,44 @@
+{
+  "name": "Gamekit Indonesia",
+  "short_name": "Gamekit",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#2563EB",
+  "background_color": "#FFFFFF",
+  "description": "Belajar jadi petualangan seru dengan Gamekit Indonesia.",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABb0K0XAAAACXBIWXMAAAsSAAALEgHS3X78AAAAB3RJTUUH5AQPEiEo7T5YxQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCBhcyBhIHBsYWNlaG9sZGVyIGJ5IFBXQQAAABlJREFUeN7twQENAAAAwqD3T20PBxQAAAAAAAAAAIDmAAG3AAEJ2D0GAAAAAElFTkSuQmCC",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAABACAYAAABYz0xSAAAACXBIWXMAAAsSAAALEgHS3X78AAAAB3RJTUUH5AQPEiQeF3n3bAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCBhcyBhIHBsYWNlaG9sZGVyIGJ5IFBXQQAAABlJREFUeN7twQENAAAAwqD3T20PBxQAAAAAAAAAAIDmAAG3AAEJ2D0GAAAAAElFTkSuQmCC",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABb0K0XAAAACXBIWXMAAAsSAAALEgHS3X78AAAAB3RJTUUH5AQPEiEo7T5YxQAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCBhcyBhIHBsYWNlaG9sZGVyIGJ5IFBXQQAAABlJREFUeN7twQENAAAAwqD3T20PBxQAAAAAAAAAAIDmAAG3AAEJ2D0GAAAAAElFTkSuQmCC",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAABACAYAAABYz0xSAAAACXBIWXMAAAsSAAALEgHS3X78AAAAB3RJTUUH5AQPEiQeF3n3bAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCBhcyBhIHBsYWNlaG9sZGVyIGJ5IFBXQQAAABlJREFUeN7twQENAAAAwqD3T20PBxQAAAAAAAAAAIDmAAG3AAEJ2D0GAAAAAElFTkSuQmCC",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAABkCAYAAAB6cR2DAAAACXBIWXMAAAsSAAALEgHS3X78AAAAA3NCSVQICAjb4U/gAAAAGElEQVR4nO3BMQEAAADCoPdPbQ43oAAAAAAAAAAgYQb0AAEqmFzqAAAAAElFTkSuQmCC",
+      "sizes": "1440x100",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ]
+}
