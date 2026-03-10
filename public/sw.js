@@ -1,6 +1,10 @@
-const CACHE_NAME = 'gamekit-cache-v4';
+const CACHE_NAME = 'gamekit-cache-v5';
 const CORE = ['/', '/manifest.json', '/offline.html'];
 const CROSS_ORIGIN_FONTS = 'gamekit-fonts-v1';
+const PRECACHE_PAGES = [
+  '/dashboard',
+  '/games'
+];
 async function assetsFromVite() {
   try {
     const res = await fetch('/build/manifest.json', { cache: 'no-store' });
@@ -23,6 +27,15 @@ self.addEventListener('install', (e) => {
     await cache.addAll(CORE);
     const viteAssets = await assetsFromVite();
     if (viteAssets.length) await cache.addAll(viteAssets);
+    // Precache halaman publik/sering diakses (butuh login ketika online)
+    for (const url of PRECACHE_PAGES) {
+      try {
+        const res = await fetch(url, { credentials: 'include' });
+        if (res && (res.ok || res.type === 'opaque')) {
+          await cache.put(url, res.clone());
+        }
+      } catch (_) { /* abaikan kegagalan saat install */ }
+    }
   })());
   self.skipWaiting();
 });
