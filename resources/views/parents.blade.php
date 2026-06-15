@@ -12,6 +12,7 @@
                 showModal: false,
                 xpEarned: 0,
                 showXpAnimation: false,
+                activeTab: 'articles',
                 articles: [
                     {
                         id: 1,
@@ -118,6 +119,64 @@
         }
     </script>
 
+    <style>
+        .parent-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e5e7eb;
+            border-radius: 1.75rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .parent-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+            border-color: #dbeafe;
+        }
+        .parent-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+        .parent-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 3.25rem;
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border-radius: 0.9rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .parent-action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+            filter: brightness(1.02);
+        }
+        .parent-action-btn--primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: 1px solid #1d4ed8;
+        }
+        .parent-action-btn--dark {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+            border: 1px solid #0f172a;
+        }
+        .parent-action-btn--muted {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+            box-shadow: none;
+        }
+    </style>
+
     <div class="py-12" x-data="parentTips()">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -141,38 +200,115 @@
                 </div>
             </div>
 
-            <!-- Articles Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <template x-for="article in articles" :key="article.id">
-                    <div class="bg-white rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 flex flex-col h-full group">
-                        <div class="h-48 bg-gray-50 flex items-center justify-center relative overflow-hidden group-hover:bg-blue-50 transition-colors">
-                            <div class="absolute inset-0 bg-blue-500/5 group-hover:bg-blue-500/10 transition-colors"></div>
-                            <span class="text-8xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" x-text="article.icon"></span>
+            <div class="flex justify-center mt-8 mb-8">
+                <div class="bg-white rounded-[2rem] shadow-lg border border-gray-100 p-2 inline-flex items-center justify-center gap-2">
+                    <button type="button" @click="activeTab = 'articles'"
+                        class="px-8 py-3 rounded-2xl font-bold transition-all min-w-40"
+                        :class="activeTab === 'articles' ? 'bg-primary text-white shadow-lg' : 'text-gray-600 hover:bg-gray-50'">
+                        Artikel
+                    </button>
+                    <button type="button" @click="activeTab = 'pdfs'"
+                        class="px-8 py-3 rounded-2xl font-bold transition-all min-w-40"
+                        :class="activeTab === 'pdfs' ? 'bg-primary text-white shadow-lg' : 'text-gray-600 hover:bg-gray-50'">
+                        Dokumen PDF
+                    </button>
+                </div>
+            </div>
+
+            <div x-show="activeTab === 'articles'" x-transition>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <template x-for="article in articles" :key="article.id">
+                        <div class="parent-card overflow-hidden flex flex-col h-full group">
+                            <div class="h-48 bg-gray-50 flex items-center justify-center relative overflow-hidden group-hover:bg-blue-50 transition-colors">
+                                <div class="absolute inset-0 bg-blue-500/5 group-hover:bg-blue-500/10 transition-colors"></div>
+                                <span class="text-8xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" x-text="article.icon"></span>
+                                
+                                <div x-show="article.read" class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
+                                    <span>✓</span> Dibaca
+                                </div>
+                            </div>
                             
-                            <!-- Read Badge -->
-                            <div x-show="article.read" class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
-                                <span>✓</span> Dibaca
+                            <div class="p-8 flex-1 flex flex-col">
+                                <div class="flex items-center gap-2 mb-4 text-sm text-ui-muted font-bold uppercase tracking-wider">
+                                    <span class="parent-badge bg-blue-50 text-blue-700 border border-blue-100" x-text="article.time"></span>
+                                    <span>•</span>
+                                    <span class="text-accent-yellow" x-text="'+ ' + article.xp + ' XP'"></span>
+                                </div>
+                                
+                                <h3 class="text-2xl font-bold text-ui-dark mb-4 leading-tight group-hover:text-primary transition-colors" x-text="article.title"></h3>
+                                <p class="text-gray-500 mb-8 flex-1 line-clamp-3" x-text="article.intro"></p>
+                                
+                                <button @click="openArticle(article)" class="parent-action-btn"
+                                    :class="article.read ? 'parent-action-btn--muted' : 'parent-action-btn--primary'">
+                                    <span x-text="article.read ? 'Baca Lagi' : 'Baca Sekarang'"></span>
+                                    <span x-show="!article.read">→</span>
+                                </button>
                             </div>
                         </div>
-                        
-                        <div class="p-8 flex-1 flex flex-col">
-                            <div class="flex items-center gap-2 mb-4 text-sm text-ui-muted font-bold uppercase tracking-wider">
-                                <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded-md" x-text="article.time"></span>
-                                <span>•</span>
-                                <span class="text-accent-yellow" x-text="'+ ' + article.xp + ' XP'"></span>
-                            </div>
-                            
-                            <h3 class="text-2xl font-bold text-ui-dark mb-4 leading-tight group-hover:text-primary transition-colors" x-text="article.title"></h3>
-                            <p class="text-gray-500 mb-8 flex-1 line-clamp-3" x-text="article.intro"></p>
-                            
-                            <button @click="openArticle(article)" class="w-full py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2"
-                                :class="article.read ? 'bg-gray-100 text-gray-500 hover:bg-gray-200' : 'bg-primary text-white shadow-lg hover:bg-primary-dark hover:shadow-xl'">
-                                <span x-text="article.read ? 'Baca Lagi' : 'Baca Sekarang'"></span>
-                                <span x-show="!article.read">→</span>
-                            </button>
-                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div x-show="activeTab === 'pdfs'" x-transition>
+                @php
+                    $parentPdfs = [
+                        [
+                            'key' => 'kita-berani',
+                            'title' => 'Kita Berani',
+                            'filename' => 'kita-berani.pdf',
+                        ],
+                        [
+                            'key' => 'kita-berkolaborasi',
+                            'title' => 'Kita Berkolaborasi',
+                            'filename' => 'kita-berkolaborasi.pdf',
+                        ],
+                        [
+                            'key' => 'kita-beraksi',
+                            'title' => 'Kita Beraksi',
+                            'filename' => 'kita-beraksi.pdf',
+                        ],
+                        [
+                            'key' => 'edukasi-aksi-remaja',
+                            'title' => 'Edukasi & Aksi Remaja untuk gizi & Pencegahan Anemia',
+                            'filename' => 'edukasi-aksi-remaja-untuk-gizi-dan-pencegahan-anemia.pdf',
+                        ],
+                    ];
+                @endphp
+
+                <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
+                    <div class="p-8 border-b border-gray-100">
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-ui-dark">Dokumen PDF</h3>
+                        <p class="mt-2 text-gray-600 text-base md:text-lg">Buka untuk melihat di tab baru, atau unduh untuk disimpan.</p>
                     </div>
-                </template>
+                    <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        @foreach ($parentPdfs as $pdf)
+                            <div class="parent-card p-6 flex flex-col h-full min-h-[270px]">
+                                <div class="flex items-start gap-4 flex-1">
+                                    <div class="w-14 h-14 rounded-2xl bg-white border border-gray-100 shadow-sm flex items-center justify-center shrink-0">
+                                        <span class="text-3xl leading-none">📄</span>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="parent-badge bg-blue-50 text-blue-700 border border-blue-100">Dokumen PDF</div>
+                                        <div class="text-xl font-extrabold text-ui-dark leading-snug min-h-[88px] mt-3">{{ $pdf['title'] }}</div>
+                                        <div class="text-sm text-gray-500 mt-2 font-medium">Siap dibuka atau diunduh</div>
+                                    </div>
+                                </div>
+                                <div class="mt-6 flex gap-3 pt-3">
+                                    <a href="{{ route('parents.pdf.view', $pdf['key']) }}" target="_blank" rel="noopener"
+                                        class="parent-action-btn parent-action-btn--primary flex-1">
+                                        <span>↗</span>
+                                        Buka
+                                    </a>
+                                    <a href="{{ route('parents.pdf.download', $pdf['key']) }}"
+                                        class="parent-action-btn parent-action-btn--dark flex-1">
+                                        <span>↓</span>
+                                        Download
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
             </div>
         </div>
 

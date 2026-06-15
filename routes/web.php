@@ -5,6 +5,7 @@ use App\Http\Controllers\GameController;
 use App\Models\GameHistory;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 
 Route::get('/', function () {
@@ -58,6 +59,47 @@ Route::get('/games', function () {
 Route::get('/parents', function () {
     return view('parents');
 })->middleware(['auth', 'verified'])->name('parents');
+
+Route::get('/parents/pdf/{key}', function (string $key) {
+    $pdfs = [
+        'kita-berani' => ['filename' => 'kita-berani.pdf'],
+        'kita-berkolaborasi' => ['filename' => 'kita-berkolaborasi.pdf'],
+        'kita-beraksi' => ['filename' => 'kita-beraksi.pdf'],
+        'edukasi-aksi-remaja' => ['filename' => 'edukasi-aksi-remaja-untuk-gizi-dan-pencegahan-anemia.pdf'],
+    ];
+
+    abort_unless(array_key_exists($key, $pdfs), 404);
+
+    $relativePath = 'parents-pdf/'.$pdfs[$key]['filename'];
+    abort_unless(Storage::disk('public')->exists($relativePath), 404);
+
+    $absolutePath = Storage::disk('public')->path($relativePath);
+
+    return response()->file($absolutePath, [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="'.$pdfs[$key]['filename'].'"',
+    ]);
+})->middleware(['auth', 'verified'])->name('parents.pdf.view');
+
+Route::get('/parents/pdf/{key}/download', function (string $key) {
+    $pdfs = [
+        'kita-berani' => ['filename' => 'kita-berani.pdf'],
+        'kita-berkolaborasi' => ['filename' => 'kita-berkolaborasi.pdf'],
+        'kita-beraksi' => ['filename' => 'kita-beraksi.pdf'],
+        'edukasi-aksi-remaja' => ['filename' => 'edukasi-aksi-remaja-untuk-gizi-dan-pencegahan-anemia.pdf'],
+    ];
+
+    abort_unless(array_key_exists($key, $pdfs), 404);
+
+    $relativePath = 'parents-pdf/'.$pdfs[$key]['filename'];
+    abort_unless(Storage::disk('public')->exists($relativePath), 404);
+
+    $absolutePath = Storage::disk('public')->path($relativePath);
+
+    return response()->download($absolutePath, $pdfs[$key]['filename'], [
+        'Content-Type' => 'application/pdf',
+    ]);
+})->middleware(['auth', 'verified'])->name('parents.pdf.download');
 
 Route::get('/faq', function () {
     return view('faq');
