@@ -1,2 +1,4 @@
 *
 !.gitignore
+!parents-pdf/
+!parents-pdf/*.pdf
