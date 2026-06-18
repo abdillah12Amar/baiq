@@ -256,25 +256,25 @@
                             'key' => 'edukasi-aksi-remaja',
                             'title' => 'Edukasi & Aksi Remaja untuk gizi & Pencegahan Anemia',
                             'drive_id' => '1Nj0QRQd_0YErB-ywfKwgvmDIps1RWogY',
-                            'view_url' => 'https://drive.google.com/file/d/1Nj0QRQd_0YErB-ywfKwgvmDIps1RWogY/view?usp=drive_link',
+                            'href' => 'https://drive.google.com/file/d/1Nj0QRQd_0YErB-ywfKwgvmDIps1RWogY/view?usp=drive_link',
                         ],
                         [
                             'key' => 'kita-beraksi',
                             'title' => 'Kita Beraksi',
                             'drive_id' => '1OBLbf-OtzhKy0TsWdVUfPxoU1OiBCEcn',
-                            'view_url' => 'https://drive.google.com/file/d/1OBLbf-OtzhKy0TsWdVUfPxoU1OiBCEcn/view?usp=drive_link',
+                            'href' => 'https://drive.google.com/file/d/1OBLbf-OtzhKy0TsWdVUfPxoU1OiBCEcn/view?usp=drive_link',
                         ],
                         [
                             'key' => 'kita-berani',
                             'title' => 'Kita Berani',
                             'drive_id' => '1vkJMWRA23th9Zg1s4B4VQlWFjVN4N3aI',
-                            'view_url' => 'https://drive.google.com/file/d/1vkJMWRA23th9Zg1s4B4VQlWFjVN4N3aI/view?usp=drive_link',
+                            'href' => 'https://drive.google.com/file/d/1vkJMWRA23th9Zg1s4B4VQlWFjVN4N3aI/view?usp=drive_link',
                         ],
                         [
                             'key' => 'kita-berkolaborasi',
                             'title' => 'Kita Berkolaborasi',
                             'drive_id' => '108N_FedNBSi7emoV-aeToAINIAwJNAJ2',
-                            'view_url' => 'https://drive.google.com/file/d/108N_FedNBSi7emoV-aeToAINIAwJNAJ2/view?usp=drive_link',
+                            'href' => 'https://drive.google.com/file/d/108N_FedNBSi7emoV-aeToAINIAwJNAJ2/view?usp=drive_link',
                         ],
                     ];
                 @endphp
