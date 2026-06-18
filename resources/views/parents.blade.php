@@ -253,24 +253,28 @@
                 @php
                     $parentPdfs = [
                         [
-                            'key' => 'kita-berani',
-                            'title' => 'Kita Berani',
-                            'filename' => 'kita-berani.pdf',
-                        ],
-                        [
-                            'key' => 'kita-berkolaborasi',
-                            'title' => 'Kita Berkolaborasi',
-                            'filename' => 'kita-berkolaborasi.pdf',
+                            'key' => 'edukasi-aksi-remaja',
+                            'title' => 'Edukasi & Aksi Remaja untuk gizi & Pencegahan Anemia',
+                            'drive_id' => '1Nj0QRQd_0YErB-ywfKwgvmDIps1RWogY',
+                            'view_url' => 'https://drive.google.com/file/d/1Nj0QRQd_0YErB-ywfKwgvmDIps1RWogY/view?usp=drive_link',
                         ],
                         [
                             'key' => 'kita-beraksi',
                             'title' => 'Kita Beraksi',
-                            'filename' => 'kita-beraksi.pdf',
+                            'drive_id' => '1OBLbf-OtzhKy0TsWdVUfPxoU1OiBCEcn',
+                            'view_url' => 'https://drive.google.com/file/d/1OBLbf-OtzhKy0TsWdVUfPxoU1OiBCEcn/view?usp=drive_link',
                         ],
                         [
-                            'key' => 'edukasi-aksi-remaja',
-                            'title' => 'Edukasi & Aksi Remaja untuk gizi & Pencegahan Anemia',
-                            'filename' => 'edukasi-aksi-remaja-untuk-gizi-dan-pencegahan-anemia.pdf',
+                            'key' => 'kita-berani',
+                            'title' => 'Kita Berani',
+                            'drive_id' => '1vkJMWRA23th9Zg1s4B4VQlWFjVN4N3aI',
+                            'view_url' => 'https://drive.google.com/file/d/1vkJMWRA23th9Zg1s4B4VQlWFjVN4N3aI/view?usp=drive_link',
+                        ],
+                        [
+                            'key' => 'kita-berkolaborasi',
+                            'title' => 'Kita Berkolaborasi',
+                            'drive_id' => '108N_FedNBSi7emoV-aeToAINIAwJNAJ2',
+                            'view_url' => 'https://drive.google.com/file/d/108N_FedNBSi7emoV-aeToAINIAwJNAJ2/view?usp=drive_link',
                         ],
                     ];
                 @endphp
@@ -278,7 +282,7 @@
                 <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
                     <div class="p-8 border-b border-gray-100">
                         <h3 class="text-2xl md:text-3xl font-extrabold text-ui-dark">Dokumen PDF</h3>
-                        <p class="mt-2 text-gray-600 text-base md:text-lg">Buka untuk melihat di tab baru, atau unduh untuk disimpan.</p>
+                        <p class="mt-2 text-gray-600 text-base md:text-lg">Buka untuk melihat di tab baru, atau unduh untuk disimpan (via Google Drive).</p>
                     </div>
                     <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
                         @foreach ($parentPdfs as $pdf)
@@ -288,18 +292,18 @@
                                         <span class="text-3xl leading-none">📄</span>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="parent-badge bg-blue-50 text-blue-700 border border-blue-100">Dokumen PDF</div>
+                                        <div class="parent-badge bg-blue-50 text-blue-700 border border-blue-100">Google Drive</div>
                                         <div class="text-xl font-extrabold text-ui-dark leading-snug min-h-[88px] mt-3">{{ $pdf['title'] }}</div>
-                                        <div class="text-sm text-gray-500 mt-2 font-medium">Siap dibuka atau diunduh</div>
+                                        <div class="text-sm text-gray-500 mt-2 font-medium">Klik buka untuk membaca, atau download untuk menyimpan.</div>
                                     </div>
                                 </div>
                                 <div class="mt-6 flex gap-3 pt-3">
-                                    <a href="{{ route('parents.pdf.view', $pdf['key']) }}" target="_blank" rel="noopener"
+                                    <a href="{{ $pdf['view_url'] }}" target="_blank" rel="noopener"
                                         class="parent-action-btn parent-action-btn--primary flex-1">
                                         <span>↗</span>
                                         Buka
                                     </a>
-                                    <a href="{{ route('parents.pdf.download', $pdf['key']) }}"
+                                    <a href="{{ 'https://drive.google.com/uc?export=download&id='.$pdf['drive_id'] }}" target="_blank" rel="noopener"
                                         class="parent-action-btn parent-action-btn--dark flex-1">
                                         <span>↓</span>
                                         Download
