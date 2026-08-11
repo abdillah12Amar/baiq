@@ -1,7 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-bold text-2xl text-ui-dark leading-tight flex items-center">
-            <span class="mr-2">👨‍👩‍👧‍👦</span> Info & Tips Orang Tua
+        <h2 class="font-bold text-lg sm:text-2xl text-ui-dark leading-tight flex items-center truncate min-w-0">
+            <span class="mr-1 sm:mr-2 shrink-0">👨‍👩‍👧‍👦</span>
+            <span class="truncate">Info & Tips Orang Tua</span>
         </h2>
     </x-slot>
 
@@ -177,38 +178,38 @@
         }
     </style>
 
-    <div class="py-12" x-data="parentTips()">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="py-4 sm:py-6 lg:py-12" x-data="parentTips()">
+        <div class="max-w-7xl mx-auto">
             
             <!-- Intro Banner -->
-            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[2.5rem] p-8 md:p-12 text-white shadow-2xl relative overflow-hidden mb-12" style="background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-16 -mt-16 animate-pulse"></div>
-                <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full -ml-12 -mb-12 animate-pulse" style="animation-delay: 1.5s;"></div>
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-6 md:p-12 text-white shadow-xl sm:shadow-2xl relative overflow-hidden mb-6 sm:mb-8 lg:mb-12" style="background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);">
+                <div class="absolute top-0 right-0 w-40 sm:w-64 h-40 sm:h-64 bg-white/10 rounded-full -mr-10 sm:-mr-16 -mt-10 sm:-mt-16 animate-pulse"></div>
+                <div class="absolute bottom-0 left-0 w-32 sm:w-48 h-32 sm:h-48 bg-white/10 rounded-full -ml-8 sm:-ml-12 -mb-8 sm:-mb-12 animate-pulse" style="animation-delay: 1.5s;"></div>
                 
-                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-                    <div class="text-center md:text-left">
-                        <h2 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight drop-shadow-md text-white">Panduan Orang Tua Hebat</h2>
-                        <p class="text-lg md:text-xl text-white/90 mb-8 max-w-2xl drop-shadow-sm font-medium">
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-8">
+                    <div class="text-center md:text-left order-2 md:order-1 flex-1 min-w-0">
+                        <h2 class="text-2xl sm:text-3xl md:text-5xl font-extrabold mb-2 sm:mb-4 tracking-tight drop-shadow-md text-white text-balance">Panduan Orang Tua Hebat</h2>
+                        <p class="text-sm sm:text-base md:text-xl text-white/90 mb-4 sm:mb-8 max-w-2xl drop-shadow-sm font-medium mx-auto md:mx-0 text-pretty">
                             Temukan tips praktis untuk mendampingi tumbuh kembang remaja di era digital. Baca artikelnya dan kumpulkan XP!
                         </p>
                     </div>
-                    <div class="flex-shrink-0">
-                        <div class="w-40 h-40 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-4 border-white/30 shadow-inner">
-                            <span class="text-8xl filter drop-shadow-lg">👨‍👩‍👧‍👦</span>
+                    <div class="flex-shrink-0 order-1 md:order-2">
+                        <div class="w-20 h-20 sm:w-28 sm:h-28 md:w-40 md:h-40 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm border-4 border-white/30 shadow-inner">
+                            <span class="text-4xl sm:text-5xl md:text-8xl filter drop-shadow-lg">👨‍👩‍👧‍👦</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="flex justify-center mt-8 mb-8">
-                <div class="bg-white rounded-[2rem] shadow-lg border border-gray-100 p-2 inline-flex items-center justify-center gap-2">
+            <div class="flex justify-center mt-4 sm:mt-8 mb-4 sm:mb-8">
+                <div class="bg-white rounded-2xl sm:rounded-[2rem] shadow-lg border border-gray-100 p-1.5 sm:p-2 inline-flex items-center justify-center gap-1 sm:gap-2 w-full sm:w-auto overflow-x-auto hide-scrollbar-x">
                     <button type="button" @click="activeTab = 'articles'"
-                        class="px-8 py-3 rounded-2xl font-bold transition-all min-w-40"
+                        class="px-4 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold transition-all min-w-[120px] sm:min-w-40 text-sm sm:text-base flex-1 sm:flex-none touch-target min-h-[48px]"
                         :class="activeTab === 'articles' ? 'bg-primary text-white shadow-lg' : 'text-gray-600 hover:bg-gray-50'">
                         Artikel
                     </button>
                     <button type="button" @click="activeTab = 'pdfs'"
-                        class="px-8 py-3 rounded-2xl font-bold transition-all min-w-40"
+                        class="px-4 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold transition-all min-w-[120px] sm:min-w-40 text-sm sm:text-base flex-1 sm:flex-none touch-target min-h-[48px]"
                         :class="activeTab === 'pdfs' ? 'bg-primary text-white shadow-lg' : 'text-gray-600 hover:bg-gray-50'">
                         Dokumen PDF
                     </button>
@@ -216,29 +217,29 @@
             </div>
 
             <div x-show="activeTab === 'articles'" x-transition>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
                     <template x-for="article in articles" :key="article.id">
                         <div class="parent-card overflow-hidden flex flex-col h-full group">
-                            <div class="h-48 bg-gray-50 flex items-center justify-center relative overflow-hidden group-hover:bg-blue-50 transition-colors">
+                            <div class="h-32 sm:h-40 md:h-48 bg-gray-50 flex items-center justify-center relative overflow-hidden group-hover:bg-blue-50 transition-colors">
                                 <div class="absolute inset-0 bg-blue-500/5 group-hover:bg-blue-500/10 transition-colors"></div>
-                                <span class="text-8xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" x-text="article.icon"></span>
+                                <span class="text-5xl sm:text-7xl md:text-8xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" x-text="article.icon"></span>
                                 
-                                <div x-show="article.read" class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
+                                <div x-show="article.read" class="absolute top-2 sm:top-4 right-2 sm:right-4 bg-green-500 text-white text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
                                     <span>✓</span> Dibaca
                                 </div>
                             </div>
                             
-                            <div class="p-8 flex-1 flex flex-col">
-                                <div class="flex items-center gap-2 mb-4 text-sm text-ui-muted font-bold uppercase tracking-wider">
-                                    <span class="parent-badge bg-blue-50 text-blue-700 border border-blue-100" x-text="article.time"></span>
+                            <div class="p-4 sm:p-6 md:p-8 flex-1 flex flex-col">
+                                <div class="flex flex-wrap items-center gap-1 sm:gap-2 mb-2 sm:mb-4 text-[10px] sm:text-sm text-ui-muted font-bold uppercase tracking-wider">
+                                    <span class="parent-badge bg-blue-50 text-blue-700 border border-blue-100 text-[10px] sm:text-xs" x-text="article.time"></span>
                                     <span>•</span>
                                     <span class="text-accent-yellow" x-text="'+ ' + article.xp + ' XP'"></span>
                                 </div>
                                 
-                                <h3 class="text-2xl font-bold text-ui-dark mb-4 leading-tight group-hover:text-primary transition-colors" x-text="article.title"></h3>
-                                <p class="text-gray-500 mb-8 flex-1 line-clamp-3" x-text="article.intro"></p>
+                                <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-ui-dark mb-2 sm:mb-4 leading-tight group-hover:text-primary transition-colors text-pretty" x-text="article.title"></h3>
+                                <p class="text-gray-500 mb-4 sm:mb-8 flex-1 line-clamp-3 text-xs sm:text-sm" x-text="article.intro"></p>
                                 
-                                <button @click="openArticle(article)" class="parent-action-btn"
+                                <button @click="openArticle(article)" class="parent-action-btn text-sm sm:text-base"
                                     :class="article.read ? 'parent-action-btn--muted' : 'parent-action-btn--primary'">
                                     <span x-text="article.read ? 'Baca Lagi' : 'Baca Sekarang'"></span>
                                     <span x-show="!article.read">→</span>
@@ -279,32 +280,32 @@
                     ];
                 @endphp
 
-                <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
-                    <div class="p-8 border-b border-gray-100">
-                        <h3 class="text-2xl md:text-3xl font-extrabold text-ui-dark">Dokumen PDF</h3>
-                        <p class="mt-2 text-gray-600 text-base md:text-lg">Buka untuk melihat di tab baru, atau unduh untuk disimpan (via Google Drive).</p>
+                <div class="bg-white rounded-2xl sm:rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
+                    <div class="p-5 sm:p-8 border-b border-gray-100">
+                        <h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-ui-dark">Dokumen PDF</h3>
+                        <p class="mt-1 sm:mt-2 text-gray-600 text-sm sm:text-base md:text-lg">Buka untuk melihat di tab baru, atau unduh untuk disimpan (via Google Drive).</p>
                     </div>
-                    <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
                         @foreach ($parentPdfs as $pdf)
-                            <div class="parent-card p-6 flex flex-col h-full min-h-[270px]">
-                                <div class="flex items-start gap-4 flex-1">
-                                    <div class="w-14 h-14 rounded-2xl bg-white border border-gray-100 shadow-sm flex items-center justify-center shrink-0">
-                                        <span class="text-3xl leading-none">📄</span>
+                            <div class="parent-card p-4 sm:p-6 flex flex-col h-full min-h-[240px] sm:min-h-[270px]">
+                                <div class="flex items-start gap-3 sm:gap-4 flex-1">
+                                    <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-white border border-gray-100 shadow-sm flex items-center justify-center shrink-0">
+                                        <span class="text-2xl sm:text-3xl leading-none">📄</span>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="parent-badge bg-blue-50 text-blue-700 border border-blue-100">Google Drive</div>
-                                        <div class="text-xl font-extrabold text-ui-dark leading-snug min-h-[88px] mt-3">{{ $pdf['title'] }}</div>
-                                        <div class="text-sm text-gray-500 mt-2 font-medium">Klik buka untuk membaca, atau download untuk menyimpan.</div>
+                                        <div class="parent-badge bg-blue-50 text-blue-700 border border-blue-100 text-[10px] sm:text-xs">Google Drive</div>
+                                        <div class="text-base sm:text-xl font-extrabold text-ui-dark leading-snug min-h-[60px] sm:min-h-[88px] mt-2 sm:mt-3 force-wrap break-words">{{ $pdf['title'] }}</div>
+                                        <div class="text-xs sm:text-sm text-gray-500 mt-1 sm:mt-2 font-medium">Klik buka untuk membaca, atau download untuk menyimpan.</div>
                                     </div>
                                 </div>
-                                <div class="mt-6 flex gap-3 pt-3">
-                                    <a href="{{ $pdf['view_url'] }}" target="_blank" rel="noopener"
-                                        class="parent-action-btn parent-action-btn--primary flex-1">
+                                <div class="mt-4 sm:mt-6 flex flex-col sm:flex-row gap-2 sm:gap-3 pt-2 sm:pt-3">
+                                    <a href="{{ $pdf['href'] }}" target="_blank" rel="noopener"
+                                        class="parent-action-btn parent-action-btn--primary text-sm sm:text-base">
                                         <span>↗</span>
                                         Buka
                                     </a>
                                     <a href="{{ 'https://drive.google.com/uc?export=download&id='.$pdf['drive_id'] }}" target="_blank" rel="noopener"
-                                        class="parent-action-btn parent-action-btn--dark flex-1">
+                                        class="parent-action-btn parent-action-btn--dark text-sm sm:text-base">
                                         <span>↓</span>
                                         Download
                                     </a>
@@ -316,41 +317,41 @@
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-            <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
-                <div class="p-8 border-b border-gray-100">
-                    <h3 class="text-2xl md:text-3xl font-extrabold text-ui-dark">Quick Win Kemendukbangga (Kemendikbud & BKKBN)</h3>
-                    <p class="mt-2 text-gray-600 text-base md:text-lg">Inisiatif strategis untuk mempercepat pembangunan keluarga berkualitas melalui program yang terukur, berdampak cepat, dan tepat sasaran.</p>
+        <div class="max-w-7xl mx-auto mt-6 sm:mt-8 lg:mt-12">
+            <div class="bg-white rounded-2xl sm:rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden">
+                <div class="p-5 sm:p-8 border-b border-gray-100">
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-ui-dark text-balance">Quick Win Kemendukbangga (Kemendikbud & BKKBN)</h3>
+                    <p class="mt-1 sm:mt-2 text-gray-600 text-sm sm:text-base md:text-lg text-pretty">Inisiatif strategis untuk mempercepat pembangunan keluarga berkualitas melalui program yang terukur, berdampak cepat, dan tepat sasaran.</p>
                 </div>
-                <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-4 sm:p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
                     <div>
-                        <div class="text-sm font-bold text-blue-700 bg-blue-50 inline-block px-3 py-1 rounded-lg mb-4">5 Program Unggulan</div>
-                        <ol class="space-y-4 list-decimal pl-6">
-                            <li>
+                        <div class="text-xs sm:text-sm font-bold text-blue-700 bg-blue-50 inline-block px-3 py-1 rounded-lg mb-3 sm:mb-4">5 Program Unggulan</div>
+                        <ol class="space-y-3 sm:space-y-4 list-decimal pl-5 sm:pl-6 text-sm sm:text-base">
+                            <li class="text-gray-700">
                                 <span class="font-bold">GENTING (Gerakan Orang Tua Asuh Cegah Stunting):</span>
                                 <span> Percepatan pencegahan stunting dengan melibatkan peran masyarakat sebagai orang tua asuh bagi anak berisiko.</span>
                             </li>
-                            <li>
+                            <li class="text-gray-700">
                                 <span class="font-bold">TAMASYA (Taman Asuh Sayang Anak):</span>
                                 <span> Penyediaan layanan daycare dan pengasuhan berkualitas untuk memastikan anak usia dini tumbuh dengan kasih sayang.</span>
                             </li>
-                            <li>
+                            <li class="text-gray-700">
                                 <span class="font-bold">GATI (Gerakan Ayah Teladan Indonesia):</span>
                                 <span> Mendorong partisipasi aktif dan peran krusial ayah dalam pengasuhan serta dinamika keluarga.</span>
                             </li>
-                            <li>
+                            <li class="text-gray-700">
                                 <span class="font-bold">SIDAYA (Lansia Berdaya):</span>
                                 <span> Pemberdayaan lansia melalui sekolah lansia, pelatihan kewirausahaan, dan penyediaan fasilitas khusus.</span>
                             </li>
-                            <li>
+                            <li class="text-gray-700">
                                 <span class="font-bold">Super Apps Keluarga:</span>
                                 <span> Platform digital berbasis AI yang menyatukan data PUSDATIN, layanan konseling, edukasi parenting, info KB, dan penanganan stunting dalam satu akses.</span>
                             </li>
                         </ol>
                     </div>
                     <div>
-                        <div class="text-sm font-bold text-emerald-700 bg-emerald-50 inline-block px-3 py-1 rounded-lg mb-4">Tujuan & Manfaat Utama</div>
-                        <ul class="space-y-3 list-disc pl-6 text-gray-700">
+                        <div class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 inline-block px-3 py-1 rounded-lg mb-3 sm:mb-4">Tujuan & Manfaat Utama</div>
+                        <ul class="space-y-2 sm:space-y-3 list-disc pl-5 sm:pl-6 text-gray-700 text-sm sm:text-base">
                             <li><span class="font-bold">Percepatan Kualitas:</span> Mewujudkan keluarga berencana yang sehat, tidak miskin, dan bebas stunting secara efisien.</li>
                             <li><span class="font-bold">Dampak Nyata:</span> Memberikan solusi konkret bagi masyarakat dalam waktu singkat.</li>
                             <li><span class="font-bold">Sinergi Strategis:</span> Kolaborasi antara pemerintah, sektor swasta, dan masyarakat demi Indonesia Maju.</li>
@@ -382,63 +383,63 @@
                              x-transition:leave="ease-in duration-200"
                              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                             class="relative transform overflow-hidden rounded-[2rem] bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-3xl border-4 border-white/20">
+                             class="relative transform overflow-hidden rounded-2xl sm:rounded-[2rem] bg-white text-left shadow-2xl transition-all my-4 sm:my-8 w-full max-w-[calc(100vw-2rem)] sm:max-w-3xl max-h-[85dvh] border-4 border-white/20">
                             
                             <template x-if="selectedArticle">
-                                <div>
+                                <div class="flex flex-col max-h-[85dvh]">
                                     <!-- Modal Header -->
-                                    <div class="bg-primary px-4 py-6 sm:px-8 relative overflow-hidden">
+                                    <div class="bg-primary px-4 py-4 sm:px-6 sm:py-6 relative overflow-hidden flex-none">
                                         <div class="absolute top-0 right-0 opacity-10 transform translate-x-1/4 -translate-y-1/4">
-                                            <span class="text-9xl" x-text="selectedArticle.icon"></span>
+                                            <span class="text-6xl sm:text-9xl" x-text="selectedArticle.icon"></span>
                                         </div>
                                         
-                                        <div class="relative z-10">
-                                            <div class="flex items-center gap-3 mb-4">
-                                                <span class="bg-white/20 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" x-text="selectedArticle.time"></span>
-                                                <span class="bg-accent-yellow text-ui-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                        <div class="relative z-10 pr-10 sm:pr-0">
+                                            <div class="flex flex-wrap items-center gap-2 mb-2 sm:mb-4">
+                                                <span class="bg-white/20 backdrop-blur-md text-white px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider" x-text="selectedArticle.time"></span>
+                                                <span class="bg-accent-yellow text-ui-dark px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1">
                                                     <span>⭐</span> <span x-text="selectedArticle.xp + ' XP'"></span>
                                                 </span>
                                             </div>
-                                            <h3 class="text-3xl font-black text-white leading-tight" x-text="selectedArticle.title"></h3>
+                                            <h3 class="text-xl sm:text-3xl font-black text-white leading-tight text-balance" x-text="selectedArticle.title"></h3>
                                         </div>
                                         
-                                        <button @click="showModal = false" class="absolute top-4 right-4 text-white/70 hover:text-white bg-black/20 hover:bg-black/40 rounded-full p-2 transition-all">
-                                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <button @click="showModal = false" class="absolute top-3 right-3 text-white/80 hover:text-white bg-black/20 hover:bg-black/40 rounded-full p-1.5 sm:p-2 transition-all touch-target min-h-[40px] min-w-[40px] flex items-center justify-center">
+                                            <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                             </svg>
                                         </button>
                                     </div>
 
                                     <!-- Modal Body -->
-                                    <div class="px-4 py-8 sm:px-8 max-h-[60vh] overflow-y-auto custom-scrollbar bg-gray-50" id="article-content">
-                                        <p class="text-lg text-gray-700 font-medium leading-relaxed mb-8 italic border-l-4 border-accent-yellow pl-4" x-text="selectedArticle.intro"></p>
+                                    <div class="px-4 py-4 sm:px-6 sm:py-8 flex-1 overflow-y-auto custom-scrollbar bg-gray-50" id="article-content">
+                                        <p class="text-sm sm:text-lg text-gray-700 font-medium leading-relaxed mb-6 sm:mb-8 italic border-l-4 border-accent-yellow pl-3 sm:pl-4" x-text="selectedArticle.intro"></p>
                                         
                                         <template x-for="section in selectedArticle.content" :key="section.title">
-                                            <div class="mb-8">
-                                                <h4 class="text-xl font-bold text-primary mb-4 flex items-center gap-2">
-                                                    <span class="w-2 h-8 bg-primary rounded-full"></span>
+                                            <div class="mb-6 sm:mb-8">
+                                                <h4 class="text-lg sm:text-xl font-bold text-primary mb-3 sm:mb-4 flex items-center gap-2">
+                                                    <span class="w-1.5 sm:w-2 h-6 sm:h-8 bg-primary rounded-full"></span>
                                                     <span x-text="section.title"></span>
                                                 </h4>
                                                 
-                                                <div class="space-y-4">
+                                                <div class="space-y-3 sm:space-y-4">
                                                     <template x-for="item in section.items" :key="item.title">
-                                                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-200 transition-colors">
-                                                            <h5 class="font-bold text-ui-dark mb-1 text-lg" x-text="item.title"></h5>
-                                                            <p class="text-gray-600 leading-relaxed" x-text="item.desc"></p>
+                                                        <div class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-gray-100 hover:border-blue-200 transition-colors">
+                                                            <h5 class="font-bold text-ui-dark mb-1 text-base sm:text-lg" x-text="item.title"></h5>
+                                                            <p class="text-gray-600 leading-relaxed text-sm sm:text-base" x-text="item.desc"></p>
                                                         </div>
                                                     </template>
                                                 </div>
                                             </div>
                                         </template>
                                         
-                                        <div class="h-8"></div> <!-- Spacer -->
+                                        <div class="h-4 sm:h-8"></div>
                                     </div>
 
                                     <!-- Modal Footer -->
-                                    <div class="bg-white px-4 py-6 sm:px-8 border-t border-gray-100 flex justify-between items-center">
-                                        <p class="text-sm text-gray-500 hidden sm:block">Scroll sampai bawah untuk menyelesaikan.</p>
+                                    <div class="bg-white px-4 py-3 sm:px-6 sm:py-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-3 flex-none">
+                                        <p class="text-xs sm:text-sm text-gray-500 text-center sm:text-left w-full sm:w-auto order-2 sm:order-1">Scroll sampai bawah untuk menyelesaikan.</p>
                                         <button @click="finishReading" 
-                                                class="w-full sm:w-auto px-8 py-4 bg-primary text-white font-bold rounded-xl shadow-lg hover:bg-primary-dark hover:scale-105 transition-all flex items-center justify-center gap-2 group">
+                                                class="w-full sm:w-auto px-5 sm:px-8 py-3 sm:py-4 bg-primary text-white font-bold rounded-xl shadow-lg hover:bg-primary-dark hover:scale-[1.02] sm:hover:scale-105 transition-all flex items-center justify-center gap-2 group touch-target min-h-[48px] text-sm sm:text-base order-1 sm:order-2">
                                             <span x-text="selectedArticle.read ? 'Tutup' : 'Selesai Membaca & Ambil XP'"></span>
                                             <span class="group-hover:translate-x-1 transition-transform" x-show="!selectedArticle.read">🚀</span>
                                         </button>

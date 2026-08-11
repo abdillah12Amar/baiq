@@ -2,8 +2,12 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="mobile-web-app-capable" content="yes">
 
         <title>{{ config('app.name', 'Game Kit') }}</title>
 
@@ -156,20 +160,20 @@
             </div>
         </div>
 
-        <div class="min-h-screen relative z-10 pt-16">
+        <div class="min-h-screen relative z-10 pt-16 safe-area-top safe-area-left safe-area-right safe-area-bottom">
             @include('layouts.navigation')
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="bg-ui-white shadow-sm">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                <header class="bg-ui-white shadow-sm sticky top-16 z-30">
+                    <div class="max-w-7xl mx-auto py-3 sm:py-4 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
             <!-- Page Content -->
-            <main class="fade-in p-4 sm:p-6 lg:p-8">
+            <main class="fade-in px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
                 {{ $slot }}
             </main>
         </div>
